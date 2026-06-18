@@ -1,15 +1,7 @@
 <?php
-//  Database connection file
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "ClothingStore";
-
-try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    // echo "Connected successfully"; // Uncomment for testing
-} catch(PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+$conn = new mysqli("localhost", "root", "", "ClothingStore");
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
 }
+$conn->set_charset("utf8mb4");
 ?>
